@@ -305,6 +305,7 @@ window.DAYS = [
       ["die vollziehende Gewalt", "yürütme"], ["die Gesetzgebung", "yasama"],
       ["die nationalsozialistische Unrechtsherrschaft", "Nazi zulüm rejimi"],
       ["der Angriffskrieg", "saldırı savaşı"], ["das Zusammenleben", "birlikte yaşam"],
+      ["das Existenzrecht", "var olma hakkı"], ["in Frage stellen", "sorgulamak, kabul etmemek"],
       ["bestätigen", "onaylamak"]
     ],
     questions: [
@@ -320,7 +321,15 @@ window.DAYS = [
       { q: "Haben Sie extremistische Bestrebungen verfolgt oder unterstützt?", qtr: "Aşırıcı faaliyetleri yürüttünüz veya desteklediniz mi?",
         a: "Nein. Ich habe nie extremistische Bestrebungen verfolgt oder unterstützt.",
         atr: "Hayır. Hiçbir zaman aşırıcı faaliyet yürütmedim veya desteklemedim.",
-        note: "Bu bir örnek cevaptır; mutlaka kendi gerçek durumunuza göre cevap verin." }
+        note: "Bu bir örnek cevaptır; mutlaka kendi gerçek durumunuza göre cevap verin." },
+      { q: "Wie stehen Sie zum Existenzrecht Israels?", qtr: "İsrail'in var olma hakkı konusunda ne düşünüyorsunuz?",
+        a: "Ich erkenne das Existenzrecht Israels an. Wegen seiner Geschichte hat Deutschland eine besondere Verantwortung für Israel und für jüdisches Leben.",
+        atr: "İsrail'in var olma hakkını kabul ediyorum. Almanya'nın, tarihi yüzünden İsrail'e ve Yahudi yaşamına karşı özel bir sorumluluğu var.",
+        note: "Bu soru 2024'teki yasa değişikliğinden beri sık soruluyor. Kendi düşüncenizi dürüstçe, sakin ve kısa söyleyin." },
+      { q: "Darf man die Politik der israelischen Regierung kritisieren?", qtr: "İsrail hükümetinin politikası eleştirilebilir mi?",
+        a: "Ja, in einer Demokratie darf man jede Regierung kritisieren. Aber Hass gegen Juden ist nicht in Ordnung, und das Existenzrecht Israels stelle ich nicht in Frage.",
+        atr: "Evet, demokraside her hükümet eleştirilebilir. Ama Yahudilere nefret kabul edilemez ve İsrail'in var olma hakkını sorgulamam.",
+        note: "Önemli ayrım: bir hükümeti eleştirmek serbest; Yahudilere düşmanlık ve İsrail'in varlığını reddetmek değil." }
     ]
   },
   {
