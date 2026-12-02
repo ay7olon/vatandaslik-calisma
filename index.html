@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vatandaşlık Çalışması</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vatandaşlık">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#fffdf9; --ink:#1d2433; --muted:#6b6f78; --line:#e4ddd2;
+    --accent:#a63d2a; --accent-soft:#f6e3dc; --gold:#b8862a; --gold-soft:#f5ead2;
+    --ok:#2f7d5b; --ok-soft:#dcefe4; --shadow:0 1px 2px rgba(29,36,51,.06),0 6px 20px rgba(29,36,51,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15171c; --card:#1e2129; --ink:#eceae5; --muted:#a1a4ab; --line:#2e323c;
+      --accent:#e0765f; --accent-soft:#3a2520; --gold:#d9ae55; --gold-soft:#352c1a;
+      --ok:#5cbf8f; --ok-soft:#1c3328; --shadow:none; }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font:19px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 20px);min-height:100vh}
+  main{max-width:560px;margin:0 auto;padding:16px 18px 40px}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  h1{font-size:28px;line-height:1.2;margin:8px 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:16px;margin:0 0 20px}
+  .today{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px;margin-bottom:22px;box-shadow:var(--shadow)}
+  .today small{opacity:.7;font-size:15px;display:block}
+  .today b{display:block;font-size:24px;line-height:1.25;margin:4px 0 2px}
+  .today .pages{opacity:.75;font-size:15px}
+  .today .go{margin-top:16px;width:100%;background:var(--bg);color:var(--ink);border-radius:14px;padding:15px;font-weight:650;font-size:19px}
+  .sect{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px 4px}
+  .day{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:14px 16px;margin-bottom:10px}
+  .day .n{flex:none;width:44px;height:44px;border-radius:12px;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:20px}
+  .day.done .n{background:var(--ok-soft);color:var(--ok)}
+  .day .t{flex:1;min-width:0}
+  .day .t b{display:block;font-size:18px;font-weight:600;line-height:1.3}
+  .day .t span{font-size:14px;color:var(--muted)}
+  .bar{height:6px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--ok);border-radius:3px;transition:width .3s}
+  .foot{margin-top:26px;font-size:14px;color:var(--muted);text-align:center}
+  .foot button{text-decoration:underline;color:var(--muted);font-size:14px}
+
+  .top{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+  .back{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:22px;flex:none}
+  .top .h{flex:1;min-width:0}
+  .top .h b{display:block;font-size:19px;line-height:1.25}
+  .top .h span{font-size:14px;color:var(--muted)}
+  .tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
+  .tabs button{flex:1;padding:10px 4px;border-radius:10px;font-size:16px;font-weight:600;color:var(--muted)}
+  .tabs button.on{background:var(--ink);color:var(--bg)}
+  .count{font-size:15px;color:var(--muted);text-align:center;margin-bottom:8px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+  .src{display:inline-block;font-size:13px;font-weight:600;color:var(--gold);background:var(--gold-soft);padding:3px 10px;border-radius:999px}
+  .card h2{font-size:17px;color:var(--muted);font-weight:600;margin:10px 0 12px}
+  .kws{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .kw{border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:15px;line-height:1.3}
+  .kw b{display:block;font-weight:650}
+  .kw span{color:var(--muted)}
+  .de{font-size:24px;line-height:1.4;font-weight:600;margin:0 0 14px;letter-spacing:-.005em}
+  .de.verb{border-left:4px solid var(--accent);padding-left:12px}
+  .audio{display:flex;gap:10px;margin-bottom:14px}
+  .audio button{flex:1;border-radius:14px;padding:13px;font-weight:600;font-size:17px;background:var(--accent-soft);color:var(--accent)}
+  .audio button.playing{background:var(--accent);color:#fff}
+  .trbtn{width:100%;text-align:left;border-top:1px solid var(--line);padding:12px 0 2px;color:var(--muted);font-size:16px}
+  .tr{font-size:18px;line-height:1.45;padding-top:4px}
+  .note{margin-top:12px;background:var(--gold-soft);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.4}
+  .q{font-size:22px;font-weight:650;line-height:1.35;margin:4px 0 10px}
+  .qtr{color:var(--muted);font-size:16px;margin-bottom:14px}
+  .reveal{width:100%;border:2px dashed var(--line);border-radius:16px;padding:18px;font-weight:600;color:var(--muted);font-size:18px}
+  .ans{border-top:1px solid var(--line);padding-top:14px}
+  .ans .lbl{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ok);font-weight:700;margin-bottom:6px}
+  .word{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .word .wde{font-size:30px;font-weight:650;line-height:1.3;margin-bottom:18px}
+  .word .wtr{font-size:22px;color:var(--ok);font-weight:600;margin-top:6px}
+
+  .judge{display:flex;gap:10px;margin-top:16px}
+  .judge button{flex:1;border-radius:16px;padding:16px 8px;font-weight:650;font-size:18px;border:1px solid var(--line);background:var(--card)}
+  .judge .yes{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .nav{display:flex;justify-content:space-between;margin-top:12px}
+  .nav button{color:var(--muted);font-size:16px;padding:8px 6px}
+  .dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:2px 0 12px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+  .dots i.k{background:var(--ok)} .dots i.r{background:var(--accent)} .dots i.c{outline:2px solid var(--ink);outline-offset:1px}
+  .empty{text-align:center;padding:40px 10px;color:var(--muted)}
+  .empty b{display:block;font-size:22px;color:var(--ink);margin-bottom:6px}
+
+  .hint{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:536px;margin:0 auto;
+    background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 18px;font-size:16px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:5}
+  .hint b{font-size:18px;display:block;margin-bottom:4px}
+  .hint .ic{display:inline-block;border:1.5px solid currentColor;border-radius:5px;padding:0 5px;font-size:14px}
+  .hint button{margin-top:10px;background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:650}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+(() => {
+  const DAYS = window.DAYS;
+  const KEY = "vatandaslik-v1";
+  const S = Object.assign({ marks:{}, showTr:true, hintSeen:false }, JSON.parse(localStorage.getItem(KEY) || "{}"));
+  const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+  const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const app = document.getElementById("app");
+
+  // ---- items
+  const itemsOf = (d, kind) => {
+    if (d.review) return reviewItems(kind);
+    const src = kind === "c" ? d.cards : kind === "w" ? d.words : d.questions;
+    return src.map((x, i) => ({ id: `${kind}-${d.day}-${i}`, kind, x, day: d.day }));
+  };
+  function reviewItems(kind){
+    const all = DAYS.filter(d => !d.review).flatMap(d => itemsOf(d, kind));
+    const weak = all.filter(it => S.marks[it.id] !== 1 || it.x.verbatim);
+    return weak.length ? weak : all;
+  }
+  const allItems = (d) => ["c","w","q"].flatMap(k => itemsOf(d, k));
+  const progress = (d) => {
+    const its = d.review ? DAYS.filter(x => !x.review).flatMap(allItems) : allItems(d);
+    const k = its.filter(it => S.marks[it.id] === 1).length;
+    return its.length ? k / its.length : 0;
+  };
+
+  // ---- speech
+  let voice = null;
+  function pickVoice(){
+    const vs = speechSynthesis.getVoices().filter(v => /^de/i.test(v.lang));
+    const score = v => (/anna/i.test(v.name)?4:0) + (/enhanced|premium|geliştirilmiş|erweitert/i.test(v.name)?3:0) + (v.lang === "de-DE"?1:0);
+    voice = vs.sort((a,b) => score(b) - score(a))[0] || null;
+  }
+  if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function speak(text, rate, btn){
+    if (!("speechSynthesis" in window)) return alert("Bu cihazda sesli okuma yok.");
+    speechSynthesis.cancel();
+    document.querySelectorAll(".playing").forEach(b => b.classList.remove("playing"));
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "de-DE"; if (voice) u.voice = voice; u.rate = rate;
+    if (btn){ btn.classList.add("playing"); u.onend = u.onerror = () => btn.classList.remove("playing"); }
+    speechSynthesis.speak(u);
+  }
+  const audioRow = (text) => {
+    const r = $(`<div class="audio"><button>🔊 Dinle</button><button>🐢 Yavaş</button></div>`);
+    r.children[0].onclick = e => speak(text, 0.92, e.currentTarget);
+    r.children[1].onclick = e => speak(text, 0.62, e.currentTarget);
+    return r;
+  };
+
+  // ---- home
+  function home(){
+    speechSynthesis?.cancel?.();
+    const next = DAYS.find(d => progress(d) < 1) || DAYS[DAYS.length - 1];
+    app.innerHTML = "";
+    app.append($(`<div><h1>Vatandaşlık Çalışması</h1><p class="sub">7 gün · her gün birkaç kart. Acele yok, her gün biraz.</p></div>`));
+    const t = $(`<div class="today"><small>Bugün</small><b>${next.day}. Gün · ${esc(next.title)}</b><span class="pages">${esc(next.pages)}</span>
+      <button class="go">Başla →</button></div>`);
+    t.querySelector(".go").onclick = () => openDay(next.day, "c");
+    app.append(t);
+    app.append($(`<div class="sect">Bütün günler</div>`));
+    DAYS.forEach(d => {
+      const p = progress(d);
+      const el = $(`<button class="day ${p>=1?"done":""}"><span class="n">${p>=1?"✓":d.day}</span>
+        <span class="t"><b>${esc(d.title)}</b><span>${esc(d.pages)}</span><div class="bar"><i style="width:${Math.round(p*100)}%"></i></div></span></button>`);
+      el.onclick = () => openDay(d.day, "c");
+      app.append(el);
+    });
+    const f = $(`<div class="foot">İlerleme bu telefonda kayıtlı.<br><button>İlerlemeyi sıfırla</button></div>`);
+    f.querySelector("button").onclick = () => { if (confirm("Bütün işaretler silinsin mi?")) { S.marks = {}; save(); home(); } };
+    app.append(f);
+    window.scrollTo(0,0);
+    maybeHint();
+  }
+
+  // ---- day
+  let cur = { day:1, kind:"c", i:0, open:false, list:[] };
+  function openDay(day, kind){
+    const d = DAYS.find(x => x.day === day);
+    cur = { day, kind, i:0, open:false, list: itemsOf(d, kind) };
+    const firstTodo = cur.list.findIndex(it => S.marks[it.id] !== 1);
+    cur.i = firstTodo >= 0 && !d.review ? firstTodo : 0;
+    history.replaceState(null, "", `#gun-${day}`);
+    render();
+  }
+  function render(){
+    speechSynthesis?.cancel?.();
+    const d = DAYS.find(x => x.day === cur.day);
+    app.innerHTML = "";
+    const top = $(`<div class="top"><button class="back" aria-label="Geri">‹</button>
+      <div class="h"><b>${d.day}. Gün · ${esc(d.title)}</b><span>${esc(d.pages)}</span></div></div>`);
+    top.querySelector(".back").onclick = () => { history.replaceState(null,"","#"); home(); };
+    app.append(top);
+    const tabs = $(`<div class="tabs"><button data-k="c">Cümleler</button><button data-k="w">Kelimeler</button><button data-k="q">Mülakat</button></div>`);
+    tabs.querySelectorAll("button").forEach(b => {
+      if (b.dataset.k === cur.kind) b.classList.add("on");
+      b.onclick = () => openDay(cur.day, b.dataset.k);
+    });
+    app.append(tabs);
+
+    const L = cur.list;
+    if (!L.length){ app.append($(`<div class="empty"><b>Bu bölüm boş</b>Önce diğer günleri çalışın.</div>`)); return; }
+    if (d.review) app.append($(`<div class="count">Tekrar: henüz "biliyorum" denmeyen kartlar (${L.length})</div>`));
+    const dots = $(`<div class="dots"></div>`);
+    L.forEach((it, j) => { const m = S.marks[it.id]; dots.append($(`<i class="${m===1?"k":m===0?"r":""} ${j===cur.i?"c":""}"></i>`)); });
+    app.append($(`<div class="count">${cur.i + 1} / ${L.length}</div>`));
+    app.append(dots);
+
+    const it = L[cur.i];
+    const card = cur.kind === "c" ? sentenceCard(it) : cur.kind === "w" ? wordCard(it) : questionCard(it);
+    app.append(card);
+
+    const j = $(`<div class="judge"><button class="again">↺ Tekrar</button><button class="yes">✓ Biliyorum</button></div>`);
+    j.querySelector(".again").onclick = () => mark(it, 0);
+    j.querySelector(".yes").onclick = () => mark(it, 1);
+    app.append(j);
+    const nav = $(`<div class="nav"><button>‹ Önceki</button><button>Sonraki ›</button></div>`);
+    nav.children[0].onclick = () => step(-1);
+    nav.children[1].onclick = () => step(1);
+    app.append(nav);
+    window.scrollTo(0,0);
+  }
+  function step(n){ cur.i = (cur.i + n + cur.list.length) % cur.list.length; cur.open = false; render(); }
+  function mark(it, v){
+    S.marks[it.id] = v; save();
+    if (cur.i === cur.list.length - 1) return finish();
+    step(1);
+  }
+  function finish(){
+    const d = DAYS.find(x => x.day === cur.day);
+    const known = cur.list.filter(it => S.marks[it.id] === 1).length;
+    const order = ["c","w","q"], nextKind = order[order.indexOf(cur.kind) + 1];
+    const label = { w:"Kelimelere geç →", q:"Mülakat sorularına geç →" }[nextKind];
+    app.innerHTML = "";
+    const e = $(`<div class="empty" style="padding-top:60px"><b>Bölüm bitti 👏</b>${known} / ${cur.list.length} kartı biliyorsunuz.
+      <div style="margin-top:22px;display:grid;gap:10px">
+        ${label ? `<button class="go" style="background:var(--ink);color:var(--bg);border-radius:14px;padding:15px;font-weight:650">${label}</button>` : ""}
+        <button class="again" style="border:1px solid var(--line);border-radius:14px;padding:14px">Baştan tekrar et</button>
+        <button class="home" style="color:var(--muted);padding:10px">Ana sayfa</button></div></div>`);
+    e.querySelector(".go")?.addEventListener("click", () => openDay(d.day, nextKind));
+    e.querySelector(".again").onclick = () => { openDay(d.day, cur.kind); cur.i = 0; render(); };
+    e.querySelector(".home").onclick = () => { history.replaceState(null,"","#"); home(); };
+    app.append(e);
+  }
+
+  function trBlock(text, note){
+    const wrap = $(`<div></div>`);
+    const b = $(`<button class="trbtn"></button>`);
+    const t = $(`<div class="tr">${esc(text)}</div>`);
+    const sync = () => { b.textContent = S.showTr ? "Türkçesi ▾" : "Türkçesini göster ▸"; t.style.display = S.showTr ? "" : "none"; };
+    b.onclick = () => { S.showTr = !S.showTr; save(); sync(); };
+    sync(); wrap.append(b, t);
+    if (note) wrap.append($(`<div class="note">💡 ${esc(note)}</div>`));
+    return wrap;
+  }
+  function sentenceCard(it){
+    const x = it.x;
+    const c = $(`<div class="card"><span class="src">${esc(x.src)}</span><h2>${esc(x.title)}</h2>
+      <div class="kws">${x.kw.map(([de,tr]) => `<div class="kw"><b>${esc(de)}</b><span>${esc(tr)}</span></div>`).join("")}</div>
+      <p class="de ${x.verbatim?"verb":""}">${esc(x.de)}</p></div>`);
+    c.append(audioRow(x.de), trBlock(x.tr, x.note));
+    return c;
+  }
+  function wordCard(it){
+    const [de, tr] = it.x;
+    const c = $(`<div class="card word"><div class="wde">${esc(de)}</div></div>`);
+    c.append(audioRow(de));
+    if (cur.open) c.append($(`<div class="wtr">${esc(tr)}</div>`));
+    else { const r = $(`<button class="reveal">Anlamını göster</button>`); r.onclick = () => { cur.open = true; render(); }; c.append(r); }
+    return c;
+  }
+  function questionCard(it){
+    const x = it.x;
+    const c = $(`<div class="card"><span class="src">Memur sorabilir</span><p class="q">${esc(x.q)}</p></div>`);
+    c.append(audioRow(x.q));
+    c.append($(`<div class="qtr">${esc(x.qtr)}</div>`));
+    if (!cur.open){
+      const r = $(`<button class="reveal">Önce yüksek sesle cevap verin,<br>sonra buraya dokunun</button>`);
+      r.onclick = () => { cur.open = true; render(); };
+      c.append(r);
+    } else {
+      const a = $(`<div class="ans"><div class="lbl">Örnek cevap</div><p class="de">${esc(x.a)}</p></div>`);
+      a.append(audioRow(x.a), trBlock(x.atr, x.note));
+      c.append(a);
+    }
+    return c;
+  }
+
+  // ---- ana ekran ipucu (iPhone, Safari)
+  function maybeHint(){
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+    if (!ios || standalone || S.hintSeen) return;
+    const h = $(`<div class="hint"><b>Ana ekrana ekleyin</b>
+      Alttaki <span class="ic">⬆︎</span> Paylaş düğmesine, sonra <b style="display:inline;font-size:16px">"Ana Ekrana Ekle"</b>ye dokunun. Uygulama gibi açılır.
+      <br><button>Tamam</button></div>`);
+    h.querySelector("button").onclick = () => { S.hintSeen = true; save(); h.remove(); };
+    document.body.append(h);
+  }
+
+  const m = location.hash.match(/gun-(\d)/);
+  if (m) openDay(+m[1], "c"); else home();
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+})();
+</script>
+</body>
+</html>
